@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glow & Grace | Luxury Beauty Salon & Bridal Studio</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; scroll-behavior: smooth; }
+        body { background: #fffafb; color: #3b1d2a; line-height: 1.6; }
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 8%; background: #3b1d2a; color: #fff; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
+        .logo { font-size: 24px; font-weight: bold; color: #f4a2b8; }
+        nav ul { list-style: none; display: flex; gap: 22px; }
+        nav ul li a { color: #fff; text-decoration: none; font-size: 0.95rem; }
+        nav ul li a:hover { color: #f4a2b8; }
+        .hero { padding: 95px 8%; background: linear-gradient(135deg, #3b1d2a 0%, #6d2e46 100%); color: #fff; text-align: center; }
+        .hero span { background: rgba(244, 162, 184, 0.2); color: #f4a2b8; padding: 6px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; }
+        .hero h1 { font-size: 3.1rem; margin: 16px 0 15px; }
+        .hero p { font-size: 1.1rem; max-width: 600px; margin: 0 auto 28px; color: #f5dce4; }
+        .btn { display: inline-block; padding: 13px 28px; background: #d65a82; color: #fff; text-decoration: none; font-weight: bold; border-radius: 6px; border: none; cursor: pointer; font-size: 1rem; }
+        .btn:hover { background: #b8446a; }
+        .section { padding: 70px 8%; }
+        .header { text-align: center; margin-bottom: 40px; }
+        .header h2 { font-size: 2.3rem; margin-bottom: 8px; }
+        .filter-btns { display: flex; justify-content: center; gap: 10px; margin-bottom: 30px; flex-wrap: wrap; }
+        .filter-btn { padding: 8px 18px; border: 1px solid #d65a82; background: transparent; color: #3b1d2a; border-radius: 20px; cursor: pointer; font-weight: 600; }
+        .filter-btn.active, .filter-btn:hover { background: #d65a82; color: #fff; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+        .card { background: #fff; padding: 22px; border-radius: 10px; box-shadow: 0 4px 15px rgba(59,29,42,0.06); border-left: 4px solid #d65a82; }
+        .service-title { display: flex; justify-content: space-between; margin-bottom: 8px; }
+        .price { font-weight: bold; color: #d65a82; }
+        .gallery-img { width: 100%; height: 360px; object-fit: cover; border-radius: 10px; box-shadow: 0 4px 15px rgba(59,29,42,0.1); }
+        .booking-box { max-width: 540px; margin: 0 auto; background: #fff; padding: 35px; border-radius: 10px; box-shadow: 0 5px 20px rgba(59,29,42,0.08); }
+        form { display: flex; flex-direction: column; gap: 15px; }
+        input, select { padding: 12px; border: 1px solid #e2c2ce; border-radius: 5px; font-size: 1rem; }
+        footer { background: #3b1d2a; color: #f5dce4; text-align: center; padding: 22px; }
+        @media (max-width: 768px) { .hero h1 { font-size: 2.2rem; } nav ul { display: none; } }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">Glow & Grace</div>
+        <ul>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#gallery">Lookbook</a></li>
+            <li><a href="#offers">Bridal Packages</a></li>
+            <li><a href="#book">Book Appointment</a></li>
+        </ul>
+    </nav>
+    <section class="hero">
+        <span>Hair • Skin • Bridal Makeup • Nail Art</span>
+        <h1>Reveal Your True Radiance</h1>
+        <p>Experience luxury beauty treatments, keratin hair spa, and HD bridal makeovers by certified artists.</p>
+        <a href="#book" class="btn">Book Appointment on WhatsApp</a>
+    </section>
+    <section class="section" id="services">
+        <div class="header">
+            <h2>Our Salon Services & Rate Card</h2>
+            <p>Select a category to explore treatments</p>
+        </div>
+        <div class="filter-btns">
+            <button class="filter-btn active" onclick="filterServices('all', this)">All</button>
+            <button class="filter-btn" onclick="filterServices('hair', this)">Hair Care</button>
+            <button class="filter-btn" onclick="filterServices('skin', this)">Skin & Facial</button>
+            <button class="filter-btn" onclick="filterServices('bridal', this)">Makeup & Nails</button>
+        </div>
+        <div class="grid">
+            <div class="card service-card" data-category="hair">
+                <div class="service-title"><h3>Keratin Hair Spa & Cut</h3><span class="price">AED149</span></div>
+                <p>Deep nourishment treatment with trendy haircut and blow-dry.</p>
+            </div>
+            <div class="card service-card" data-category="hair">
+                <div class="service-title"><h3>Global Hair Color</h3><span class="price">AED249</span></div>
+                <p>Ammonia-free rich hair color with shine serum finish.</p>
+            </div>
+            <div class="card service-card" data-category="skin">
+                <div class="service-title"><h3>O3+ Bridal Glow Facial</h3><span class="price">AED149</span></div>
+                <p>Instant brightening & detan facial for radiant, glass-like skin.</p>
+            </div>
+            <div class="card service-card" data-category="skin">
+                <div class="service-title"><h3>Full Body Rica Waxing</h3><span class="price">AED129</span></div>
+                <p>Painless Italian white chocolate waxing with soothing gel.</p>
+            </div>
+            <div class="card service-card" data-category="bridal">
+                <div class="service-title"><h3>HD Party Makeup & Hair</h3><span class="price">AED299</span></div>
+                <p>Waterproof HD makeup with hairstyling and saree/dupatta draping.</p>
+            </div>
+            <div class="card service-card" data-category="bridal">
+                <div class="service-title"><h3>Gel Nail Extensions</h3><span class="price">AED99</span></div>
+                <p>Custom French tips, chrome, or glitter nail art.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="gallery" style="background: #fff;">
+        <div class="header">
+            <h2>Bridal & Beauty Lookbook</h2>
+            <p>Our latest hair, bridal makeup, and nail art transformations</p>
+        </div>
+        <div class="grid">
+            <img class="gallery-img" src="1.jpg" alt="Hair Styling">
+            <img class="gallery-img" src="2.jpg" alt="Bridal Makeup">
+            <img class="gallery-img" src="3.jpg" alt="Nail Art">
+        </div>
+    </section>
+
+    <section class="section" id="offers" style="background: #fceef3;">
+        <div class="header">
+            <h2>Special Combo Packages</h2>
+            <p>Save up to 30% on festive & bridal bookings</p>
+        </div>
+        <div class="grid">
+            <div class="card">
+                <h3>✨ Pre-Bridal Glow Package</h3>
+                <p style="margin:10px 0;">O3+ Facial + Full Body Wax + Hair Spa + Manicure & Pedicure</p>
+                <span class="price" style="font-size:1.3rem;">AED 399  Only</span>
+            </div>
+            <div class="card">
+                <h3>👑 Royal HD Bridal Makeover</h3>
+                <p style="margin:10px 0;">HD Bridal Makeup + Hairstyling + Lashes + Complete Draping</p>
+                <span class="price" style="font-size:1.3rem;">AED 899 Only</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="book">
+        <div class="header">
+            <h2>Book Your Appointment</h2>
+            <p>Skip the waiting line • Instant confirmation on WhatsApp</p>
+        </div>
+        <div class="booking-box">
+            <form onsubmit="bookSalon(event)">
+                <input type="text" id="cName" placeholder="Your Full Name" required>
+                <input type="tel" id="cPhone" placeholder="WhatsApp Number" required>
+                <select id="cService">
+                    <option value="Hair Spa & Cut">Hair Spa & Cut</option>
+                    <option value="O3+ Glow Facial">O3+ Glow Facial</option>
+                    <option value="Party / Bridal Makeup">Party / Bridal Makeup</option>
+                    <option value="Nail Extensions">Nail Extensions</option>
+                </select>
+                <input type="date" id="cDate" required>
+                <button type="submit" class="btn">Confirm on WhatsApp</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Glow & Grace Beauty Salon | Open Daily: 10:00 AM – 8:30 PM | +91 84469 61413</p>
+    </footer>
+
+    <script>
+        function filterServices(category, btnElement) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+            document.querySelectorAll('.service-card').forEach(card => {
+                card.style.display = (category === 'all' || card.getAttribute('data-category') === category) ? 'block' : 'none';
+            });
+        }
+        function bookSalon(event) {
+            event.preventDefault();
+            const name = document.getElementById('cName').value;
+            const phone = document.getElementById('cPhone').value;
+            const service = document.getElementById('cService').value;
+            const date = document.getElementById('cDate').value;
+            const msg = "Hello Glow and Grace Salon! I want to book an appointment:%0AName: " + name + "%0APhone: " + phone + "%0AService: " + service + "%0ADate: " + date;
+            window.open("https://wa.me/918446961413?text= + msg, "_blank");
+        }
+    </script>
+</body>
+</html>
